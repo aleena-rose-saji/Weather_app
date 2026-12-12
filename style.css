@@ -16,6 +16,8 @@ body {
     padding: 30px 15px;
 }
 
+/* Main Container */
+
 .container {
     width: 100%;
     max-width: 650px;
@@ -25,10 +27,10 @@ body {
 /* Heading */
 
 .container h1 {
-    font-size: 42px;
+    font-size: 38px;
     font-weight: 700;
     letter-spacing: 1px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
     color: #ffffff;
 }
 
@@ -37,31 +39,12 @@ body {
     color: #55d6f5;
 }
 
-.subtitle {
-    font-size: 27px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.description {
-    color: #b9cde3;
-    font-size: 15px;
-    margin-bottom: 25px;
-}
-
-/* Search Box */
-
-.search-box {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    width: 100%;
-}
+/* Search Input */
 
 input {
-    flex: 1;
-    min-width: 0;
+    width: 75%;
     padding: 15px 18px;
+    margin-top: 25px;
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 12px;
     background: rgba(255,255,255,0.12);
@@ -79,10 +62,11 @@ input:focus {
     box-shadow: 0 0 12px rgba(85,214,245,0.25);
 }
 
-/* Button */
+/* Search Button */
 
 button {
-    padding: 15px 24px;
+    padding: 15px 22px;
+    margin-left: 8px;
     border: none;
     border-radius: 12px;
     background: #55d6f5;
@@ -94,29 +78,16 @@ button {
 }
 
 button:hover {
-    background: white;
+    background: #ffffff;
     transform: translateY(-2px);
-}
-
-/* Error */
-
-#error {
-    color: #ff9c9c;
-    margin-top: 15px;
-    font-size: 14px;
 }
 
 /* Weather Result */
 
 #result {
-    margin: 30px auto 0;
-    width: 100%;
-}
-
-/* Only style the card when it has content */
-
-.weather-card {
+    margin: 35px auto 0;
     padding: 30px;
+    width: 100%;
     border: 1px solid rgba(255,255,255,0.18);
     border-radius: 22px;
     background: rgba(255,255,255,0.10);
@@ -127,26 +98,33 @@ button:hover {
     gap: 15px;
 }
 
+/* Hide empty result card */
+
+#result:empty {
+    display: none;
+}
+
 /* City Name */
 
-.weather-card h2 {
+#result h2 {
     grid-column: 1 / -1;
     text-align: left;
     font-size: 23px;
+    color: #ffffff;
 }
 
 /* Temperature */
 
-.weather-card h1 {
+#result h1 {
     grid-column: 1 / -1;
     font-size: 65px;
     color: #55d6f5;
     margin: 5px 0;
 }
 
-/* Description */
+/* Weather Description */
 
-.weather-card h3 {
+#result h3 {
     grid-column: 1 / -1;
     color: #d0e3f5;
     font-size: 17px;
@@ -156,7 +134,7 @@ button:hover {
 
 /* Weather Details */
 
-.weather-card .detail {
+#result p {
     background: rgba(255,255,255,0.10);
     padding: 20px 12px;
     border: 1px solid rgba(255,255,255,0.10);
@@ -167,7 +145,7 @@ button:hover {
     transition: 0.3s;
 }
 
-.weather-card .detail:hover {
+#result p:hover {
     background: rgba(85,214,245,0.15);
     transform: translateY(-3px);
 }
@@ -177,31 +155,29 @@ button:hover {
 @media (max-width: 500px) {
 
     .container h1 {
-        font-size: 32px;
+        font-size: 29px;
     }
 
-    .subtitle {
-        font-size: 22px;
-    }
-
-    .search-box {
-        flex-direction: column;
+    input {
+        width: 100%;
+        margin-bottom: 12px;
     }
 
     button {
         width: 100%;
+        margin-left: 0;
     }
 
-    .weather-card {
+    #result {
         padding: 20px;
         gap: 10px;
     }
 
-    .weather-card h1 {
+    #result h1 {
         font-size: 50px;
     }
 
-    .weather-card .detail {
+    #result p {
         padding: 15px 8px;
         font-size: 13px;
     }
